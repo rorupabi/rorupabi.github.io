@@ -1,218 +1,123 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { CONTACT } from '../constants/works.jsx';
-import { FaGithub, FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaPhone } from 'react-icons/fa';
+import { useState } from 'react';
+import { CONTACT } from '../constants/works';
+
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000';
+const EMPTY = { name: '', email: '', subject: '', message: '', website: '' };
+
+const field =
+  'w-full rounded-lg border border-line bg-panel px-3.5 py-2.5 text-sm text-fg placeholder:text-faint transition-colors focus:border-accent focus:outline-none';
 
 const Contact = () => {
-  const containerVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-        staggerChildren: 0.15
-      }
-    }
-  };
+  const [form, setForm] = useState(EMPTY);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [error, setError] = useState('');
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut"
-      }
-    }
-  };
+  const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut"
-      }
+  const submit = async (e) => {
+    e.preventDefault();
+    setStatus('sending');
+    setError('');
+    try {
+      const res = await fetch(`${API_URL}/api/send-email`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+      setForm(EMPTY);
+      setStatus('sent');
+    } catch (err) {
+      setError(
+        err instanceof TypeError
+          ? `Could not reach the server. You can email me at ${CONTACT.email}.`
+          : err.message
+      );
+      setStatus('error');
     }
   };
 
   return (
-    <section id="contact" className="min-h-screen py-20 flex items-center scroll-mt-20">
-      <div className="container mx-auto px-6 max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-500 bg-clip-text text-transparent">
-              Get In Touch
-            </span>
+    <footer id="contact" className="border-t border-line">
+      <div className="grid gap-10 px-5 py-12 sm:px-8 md:grid-cols-2">
+        <div>
+          <h2 className="mb-6 font-mono text-xs tracking-widest text-dim">
+            <span className="text-accent">//</span> contact.js
           </h2>
-          <p className="text-gray-400 text-lg">
-            Let's connect and bring your ideas to life
-          </p>
-        </motion.div>
-
-        <motion.div
-          variants={cardVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="bg-gradient-to-br from-gray-900/50 to-gray-800/30 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden shadow-2xl"
-        >
-          <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            className="p-8 md:p-12"
+          <a
+            href={`mailto:${CONTACT.email}`}
+            className="inline-block break-all border-b border-accent pb-1 text-xl font-medium tracking-tight transition-colors hover:text-accent sm:text-3xl"
           >
-            {/* Contact info grid */}
-            <div className="grid md:grid-cols-3 gap-6 mb-10">
-              <motion.div 
-                variants={itemVariants}
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="flex flex-col items-center text-center p-6 rounded-xl bg-white/5 border border-white/10 hover:border-purple-500/30 hover:bg-white/10 transition-all"
-              >
-                <motion.div 
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                  className="text-purple-400 mb-4"
-                >
-                  <FaMapMarkerAlt size={28} />
-                </motion.div>
-                <h3 className="text-white font-semibold mb-2">Location</h3>
-                <p className="text-gray-400 text-sm">{CONTACT.address}</p>
-              </motion.div>
-              
-              <motion.div 
-                variants={itemVariants}
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="flex flex-col items-center text-center p-6 rounded-xl bg-white/5 border border-white/10 hover:border-purple-500/30 hover:bg-white/10 transition-all"
-              >
-                <motion.div 
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                  className="text-purple-400 mb-4"
-                >
-                  <FaPhone size={28} />
-                </motion.div>
-                <h3 className="text-white font-semibold mb-2">Phone</h3>
-                <motion.a 
-                  href={`tel:${CONTACT.phoneNo.replace(/\s+/g, '')}`}
-                  whileHover={{ color: "#a855f7" }}
-                  className="text-gray-400 text-sm hover:text-purple-400 transition-colors"
-                >
-                  {CONTACT.phoneNo}
-                </motion.a>
-              </motion.div>
-              
-              <motion.div 
-                variants={itemVariants}
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="flex flex-col items-center text-center p-6 rounded-xl bg-white/5 border border-white/10 hover:border-purple-500/30 hover:bg-white/10 transition-all"
-              >
-                <motion.div 
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                  className="text-purple-400 mb-4"
-                >
-                  <FaEnvelope size={28} />
-                </motion.div>
-                <h3 className="text-white font-semibold mb-2">Email</h3>
-                <motion.a 
-                  href={`mailto:${CONTACT.email}`}
-                  whileHover={{ color: "#a855f7" }}
-                  className="text-gray-400 text-sm hover:text-purple-400 transition-colors break-all"
-                >
-                  {CONTACT.email}
-                </motion.a>
-              </motion.div>
+            {CONTACT.email}
+          </a>
+          <dl className="mt-8 grid gap-4 font-mono text-[13px]">
+            <div>
+              <dt className="text-faint">location</dt>
+              <dd className="text-dim">{CONTACT.address}</dd>
             </div>
+            <div>
+              <dt className="text-faint">resume</dt>
+              <dd>
+                <a className="text-dim hover:text-accent" href="/Rouen-Padilla-CV.pdf" download="Rouen-Padilla-CV.pdf">
+                  Download CV
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-faint">elsewhere</dt>
+              <dd className="flex gap-4 text-dim">
+                <a className="hover:text-accent" href="https://github.com/rorupabi" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a className="hover:text-accent" href="https://www.linkedin.com/in/rouen-padilla/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
 
-            {/* Divider */}
-            <motion.div 
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent mb-10"
-            />
+        <form onSubmit={submit} className="grid gap-3" noValidate={false}>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="cf-name" className="mb-1 block font-mono text-xs text-faint">name</label>
+              <input id="cf-name" name="name" required maxLength={100} value={form.name} onChange={update} className={field} placeholder="Your name" autoComplete="name" />
+            </div>
+            <div>
+              <label htmlFor="cf-email" className="mb-1 block font-mono text-xs text-faint">email</label>
+              <input id="cf-email" name="email" type="email" required maxLength={150} value={form.email} onChange={update} className={field} placeholder="you@company.com" autoComplete="email" />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="cf-subject" className="mb-1 block font-mono text-xs text-faint">subject</label>
+            <input id="cf-subject" name="subject" required maxLength={150} value={form.subject} onChange={update} className={field} placeholder="What is this about?" />
+          </div>
+          <div>
+            <label htmlFor="cf-message" className="mb-1 block font-mono text-xs text-faint">message</label>
+            <textarea id="cf-message" name="message" required maxLength={3000} rows={5} value={form.message} onChange={update} className={`${field} resize-y`} placeholder="Tell me about the role or project" />
+          </div>
 
-            {/* Social links */}
-            <motion.div
-              variants={itemVariants}
-              className="text-center"
+          {/* Honeypot: hidden from people, filled in by bots. */}
+          <input name="website" value={form.website} onChange={update} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              disabled={status === 'sending'}
+              className="rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-[#141008] transition-transform enabled:hover:-translate-y-0.5 disabled:opacity-60"
             >
-              <h3 className="text-white font-semibold mb-6">Connect With Me</h3>
-              <div className="flex gap-6 justify-center">
-                <motion.a 
-                  whileHover={{ 
-                    scale: 1.2, 
-                    rotate: 5,
-                    y: -5
-                  }}
-                  whileTap={{ scale: 0.9 }}
-                  href="https://github.com/rorupabi" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="p-4 rounded-full bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:border-purple-500/50 hover:bg-purple-500/10 transition-all"
-                >
-                  <FaGithub size={24} />
-                </motion.a>
-                
-                <motion.a 
-                  whileHover={{ 
-                    scale: 1.2, 
-                    rotate: -5,
-                    y: -5
-                  }}
-                  whileTap={{ scale: 0.9 }}
-                  href="https://www.linkedin.com/in/rouen-padilla" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="p-4 rounded-full bg-white/5 border border-white/10 text-gray-400 hover:text-blue-400 hover:border-blue-500/50 hover:bg-blue-500/10 transition-all"
-                >
-                  <FaLinkedin size={24} />
-                </motion.a>
-                
-                <motion.a 
-                  whileHover={{ 
-                    scale: 1.2, 
-                    rotate: 5,
-                    y: -5
-                  }}
-                  whileTap={{ scale: 0.9 }}
-                  href="mailto:rouenpads@gmail.com" 
-                  className="p-4 rounded-full bg-white/5 border border-white/10 text-gray-400 hover:text-pink-400 hover:border-pink-500/50 hover:bg-pink-500/10 transition-all"
-                >
-                  <FaEnvelope size={24} />
-                </motion.a>
-              </div>
-            </motion.div>
-          </motion.div>
-        </motion.div>
-
-        {/* Optional: Add some extra spacing at bottom */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8 }}
-          className="text-center mt-12 text-gray-500 text-sm"
-        >
-          <p>© 2025 Rouen Padilla. All rights reserved.</p>
-        </motion.div>
+              {status === 'sending' ? 'Sending…' : 'Send message'}
+            </button>
+            <p role="status" aria-live="polite" className={`text-sm ${status === 'error' ? 'text-red-400' : 'text-accent'}`}>
+              {status === 'sent' && 'Message sent. I will reply to your email.'}
+              {status === 'error' && error}
+            </p>
+          </div>
+        </form>
       </div>
-    </section>
+
+      <div className="flex flex-wrap justify-between gap-2 bg-accent px-5 py-2 font-mono text-[11.5px] font-medium text-[#141008] sm:px-8">
+        <span>main ✓ · React · Node · SQL</span>
+        <span>© {new Date().getFullYear()} Rouen Padilla</span>
+      </div>
+    </footer>
   );
 };
 

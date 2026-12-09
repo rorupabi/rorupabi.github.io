@@ -1,140 +1,58 @@
-import { motion } from 'framer-motion';
-import { RiReactjsLine, RiCss3Fill, RiJavascriptFill, RiTailwindCssFill, RiNextjsFill, RiClaudeFill } from "react-icons/ri";
-import { DiHtml5 } from "react-icons/di";
-import { SiMysql, SiMongodb, SiVercel, SiLaravel } from "react-icons/si";
-import { FaNode, FaJava, FaVuejs, FaFigma, FaWix} from "react-icons/fa";
-import { SiElementor } from "react-icons/si";
-import { FaWordpress } from "react-icons/fa6";
-import { TbBrandFramerMotion } from "react-icons/tb";
-import Daisyui from "../assets/daisyui-removebg-preview.png";
+const STACK = [
+  { group: 'client', items: ['React', 'JavaScript', 'Next.js', 'Tailwind CSS', 'Vue.js', 'HTML5', 'CSS3', 'Framer Motion'] },
+  { group: 'server', items: ['Node.js', 'Express', 'REST + Axios', 'Java'] },
+  { group: 'database', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Supabase', 'Drizzle ORM'] },
+  { group: 'tools', items: ['Git', 'Vercel', 'Postman', 'Insomnia', 'Figma', 'Claude Code'] },
+  { group: 'cms', items: ['WordPress', 'Elementor', 'Wix Studio', 'Wix Velo'] },
+];
 
-const Skills = () => {
-  const skills = [
-    { Icon: RiReactjsLine, color: "text-cyan-400", name: "React" },
-    { Icon: DiHtml5, color: "text-orange-500", name: "HTML5" },
-    { Icon: RiCss3Fill, color: "text-blue-500", name: "CSS3" },
-    { Icon: RiJavascriptFill, color: "text-yellow-400", name: "JavaScript" },
-    { Icon: FaVuejs, color: "text-green-400", name: "Vue.js" },
-    { Icon: FaJava, color: "text-blue-400", name: "Java" },
-    { Icon: FaFigma, color: "text-pink-400", name: "Figma" },
-    { Icon: RiNextjsFill, color: "text-white", name: "Next.js" },
-    { Icon: RiTailwindCssFill, color: "text-cyan-300", name: "Tailwind CSS" },
-    { Icon: TbBrandFramerMotion, color: "text-purple-500", name: "Framer Motion" },
-    { Icon: RiClaudeFill, color: "text-orange-500", name: "Claude AI" },
-    { Icon: SiLaravel, color: "text-red-500", name: "Laravel" },
-    { Icon: SiMysql, color: "text-sky-700", name: "MySQL" },
-    { Icon: SiMongodb, color: "text-green-600", name: "MongoDB" },
-    { Icon: FaNode, color: "text-green-500", name: "Node.js" },
-    { Icon: SiVercel, color: "text-white", name: "Vercel" },
-    { Icon: FaWordpress, color: "text-blue-400", name: "WordPress" },
-    { Icon: FaWix, color: "text-purple-500", name: "Wix" },
-    { Icon: SiElementor, color: "text-red-500", name: "Elementor" }
-  ];
+const MVC = [
+  { tag: 'View', dir: 'client/', note: 'React, Tailwind, Axios calls' },
+  { tag: 'Controller', dir: 'server/', note: 'Express routes and logic' },
+  { tag: 'Model', dir: 'database', note: 'MySQL, PostgreSQL, Drizzle' },
+];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.2
-      }
-    }
-  };
+const Skills = () => (
+  <section id="stack" className="border-t border-line px-5 py-12 sm:px-8">
+    <h2 className="mb-6 font-mono text-xs tracking-widest text-dim">
+      <span className="text-accent">//</span> stack — what I build with
+    </h2>
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut"
-      }
-    }
-  };
+    <div className="mb-10 grid items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr]" aria-label="Client, server and database architecture">
+      {MVC.flatMap((m, i) => [
+        <div key={m.tag} className="rounded-lg border border-line bg-panel p-4">
+          <p className="font-mono text-[10.5px] font-medium uppercase tracking-widest text-accent">{m.tag}</p>
+          <p className="mt-1.5 font-medium">{m.dir}</p>
+          <p className="mt-1 font-mono text-[12px] leading-relaxed text-dim">{m.note}</p>
+        </div>,
+        i < MVC.length - 1 && (
+          <span key={`a${i}`} className="grid place-items-center font-mono text-dim" aria-hidden="true">
+            <span className="rotate-90 sm:rotate-0">→</span>
+          </span>
+        ),
+      ])}
+    </div>
 
-  return (
-    <section id="skills" className="min-h-screen py-20 scroll-mt-20 flex flex-col justify-center">
-      <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="mb-16 text-center text-4xl md:text-5xl font-bold">
-            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-500 bg-clip-text text-transparent">
-              Tools & Technologies
-            </span>
-          </h2>
-        </motion.div>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="flex flex-wrap items-center justify-center gap-6 md:gap-8"
-        >
-          {skills.map((skill, index) => (
-            <motion.div
-              key={skill.name}
-              variants={itemVariants}
-              whileHover={{ 
-                scale: 1.15,
-                rotate: [0, -5, 5, 0],
-                transition: { duration: 0.3 }
-              }}
-              whileTap={{ scale: 0.95 }}
-              className="group relative"
-            >
-              <div className="p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 hover:bg-white/10 transition-all duration-300">
-                <skill.Icon className={`text-6xl ${skill.color}`} />
-              </div>
-              
-              {/* Tooltip */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                whileHover={{ opacity: 1, y: 0 }}
-                className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-              >
-                {skill.name}
-              </motion.div>
-            </motion.div>
-          ))}
-
-          {/* DaisyUI - Special case with image */}
-          <motion.div
-            variants={itemVariants}
-            whileHover={{ 
-              scale: 1.15,
-              rotate: [0, -5, 5, 0],
-              transition: { duration: 0.3 }
-            }}
-            whileTap={{ scale: 0.95 }}
-            className="group relative"
-          >
-            <div className="p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 hover:bg-white/10 transition-all duration-300">
-              <img 
-                src={Daisyui} 
-                alt="DaisyUI" 
-                className="w-14 h-14"
-              />
-            </div>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileHover={{ opacity: 1, y: 0 }}
-              className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-3 py-1 bg-black/90 text-white text-xs rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-            >
-              DaisyUI
-            </motion.div>
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+    <dl className="divide-y divide-line">
+      {STACK.map((g) => (
+        <div key={g.group} className="grid gap-2 py-4 sm:grid-cols-[140px_1fr] sm:gap-6">
+          <dt className="font-mono text-[13px] text-fg">{g.group}/</dt>
+          <dd>
+            <ul className="flex flex-wrap gap-2">
+              {g.items.map((i) => (
+                <li
+                  key={i}
+                  className="rounded border border-line px-2.5 py-1 font-mono text-[12px] text-dim transition-colors hover:border-faint hover:text-fg"
+                >
+                  {i}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+);
 
 export default Skills;

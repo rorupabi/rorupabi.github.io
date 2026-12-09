@@ -1,195 +1,98 @@
-import React from 'react'
-import { motion } from 'framer-motion'
-import ProfilePic from '../assets/profilepic.jpg'
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
+import profile from '../assets/profilepic.jpg';
 
-const BodySection = () => {
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2
-      }
-    }
-  }
+const RESUME_URL = '/Rouen-Padilla-CV.pdf';
 
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5
-      }
-    }
-  }
+const str = (v) => <span className="text-accent">"{v}"</span>;
+const list = (items) => (
+  <>
+    [
+    {items.map((v, i) => (
+      <span key={v}>
+        {str(v)}
+        {i < items.length - 1 ? ', ' : ''}
+      </span>
+    ))}
+    ]
+  </>
+);
 
-  const imageVariants = {
-    hidden: { scale: 0.8, opacity: 0 },
-    visible: {
-      scale: 1,
-      opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      }
-    }
-  }
+const LINES = [
+  <><span className="text-dim">const</span> <span className="text-white">developer</span> = {'{'}</>,
+  <>  name: {str('Rouen Padilla')},</>,
+  <>  role: {str('Full-Stack Developer')},</>,
+  <>  client: {list(['React', 'Next.js', 'Tailwind'])},</>,
+  <>  server: {list(['Node.js', 'Express', 'REST APIs'])},</>,
+  <>  database: {list(['MySQL', 'PostgreSQL', 'MongoDB'])},</>,
+  <>  location: {str('Taguig, PH')},</>,
+  <>{'};'}</>,
+];
 
-  const socialVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        staggerChildren: 0.1
-      }
-    }
-  }
-
-  const socialItemVariants = {
-    hidden: { scale: 0, opacity: 0 },
-    visible: {
-      scale: 1,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 260,
-        damping: 20
-      }
-    }
-  }
-
-  return (
-    <section id='about' className='min-h-screen flex items-center py-20'>
-      <div className='container mx-auto px-4 sm:px-6'>
-        <motion.div 
-          className='grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center'
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.div 
-            className='flex flex-col justify-center text-center lg:text-left order-2 lg:order-1'
-            variants={itemVariants}
-          >
-            <motion.p 
-              className='text-indigo-400 font-medium text-sm sm:text-base'
-              variants={itemVariants}
-            >
-              Hello, I'm
-            </motion.p>
-            
-            <motion.h1 
-              className='text-4xl sm:text-5xl lg:text-6xl font-bold mb-2 text-white'
-              variants={itemVariants}
-            >
-              Rouen Padilla
-            </motion.h1>
-            
-            <motion.h2 
-              className='bg-gradient-to-r from-indigo-300 to-violet-500 bg-clip-text text-2xl sm:text-3xl font-semibold text-transparent mb-4'
-              variants={itemVariants}
-            >
-              Web Developer
-            </motion.h2>
-            
-            <motion.p 
-              className='text-base sm:text-lg text-gray-300 leading-relaxed mb-6 max-w-xl mx-auto lg:mx-0 text-center lg:text-start px-2 sm:px-0'
-              variants={itemVariants}
-            >
-              I'm a Computer Science graduate passionate about creating interactive, user-friendly web experiences. With a strong foundation in React, JavaScript, CMS platforms, and UI/UX & SEO principles, 
-              I build optimized interfaces that work seamlessly across all devices.
-              I have an hands-on experience in Web Development while excelling on Front-End development with growing 
-              Full-Stack capabilities using Back-End languages with the tech stack of MERN.
-            </motion.p>
-            
-            <motion.div 
-              className='flex flex-col sm:flex-row gap-4 mb-8 justify-center lg:justify-start px-4 sm:px-0'
-              variants={itemVariants}
-            >
-              <motion.a 
-                href="https://www.canva.com/design/DAGY42H07Tg/hgU1RlZ5WS0EBSiF3gBhkA/view"
-                target='_blank'
-                rel='noopener noreferrer'
-                className='bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-full transition-all duration-300 font-medium text-center'
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                View Resume
-              </motion.a>
-              <motion.a 
-                href="#projects" 
-                className='bg-transparent hover:bg-gray-800 text-white border border-gray-600 px-6 py-3 rounded-full transition-all duration-300 font-medium text-center'
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                View Projects
-              </motion.a>
-            </motion.div>
-            
-            <motion.div 
-              className='flex gap-5 justify-center lg:justify-start'
-              variants={socialVariants}
-            >
-              <motion.a 
-                href="https://github.com/rorupabi" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-gray-400 hover:text-white transition-colors duration-300 text-2xl"
-                variants={socialItemVariants}
-                whileHover={{ scale: 1.2, rotate: 5 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <FaGithub />
-              </motion.a>
-              <motion.a 
-                href="https://www.linkedin.com/in/rouen-padilla" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-gray-400 hover:text-white transition-colors duration-300 text-2xl"
-                variants={socialItemVariants}
-                whileHover={{ scale: 1.2, rotate: -5 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <FaLinkedin />
-              </motion.a>
-              <motion.a 
-                href="mailto:rouenpads@gmail.com" 
-                alt="rouenpads@gmail.com" 
-                className="text-gray-400 hover:text-white transition-colors duration-300 text-2xl"
-                variants={socialItemVariants}
-                whileHover={{ scale: 1.2, rotate: 5 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <FaEnvelope />
-              </motion.a>
-            </motion.div>
-          </motion.div>
-          
-          <motion.div 
-            className='flex justify-center order-1 lg:order-2 mb-8 lg:mb-0'
-            variants={imageVariants}
-          >
-            <div className='relative max-w-sm sm:max-w-md w-full px-4 sm:px-0'>
-              <div className='absolute inset-0 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 opacity-70 blur-xl'></div>
-              <motion.img
-                src={ProfilePic}
-                alt="Rouen Padilla"
-                className='relative rounded-2xl w-full h-full object-cover shadow-2xl'
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-              />
-            </div>
-          </motion.div>
-        </motion.div>
+const BodySection = () => (
+  <section id="about" className="grid gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_260px] md:py-16">
+    <div className="min-w-0">
+      <p className="mb-6 font-mono text-xs uppercase tracking-widest text-faint">about.jsx</p>
+      <div
+        className="grid grid-cols-[auto_1fr] gap-x-3 overflow-x-auto font-mono text-[11px] leading-7 min-[400px]:text-[12.5px] sm:gap-x-5 sm:text-[14px] sm:leading-8 md:text-[12px] lg:text-[15px]"
+        aria-label="Introduction written as code"
+      >
+        <div className="select-none text-right text-faint" aria-hidden="true">
+          {LINES.map((_, i) => (
+            <div key={i}>{i + 1}</div>
+          ))}
+        </div>
+        <div className="whitespace-pre text-[#c9c9cf]">
+          {LINES.map((l, i) => (
+            <div key={i}>{l}</div>
+          ))}
+        </div>
       </div>
-    </section>
-  )
-}
 
-export default BodySection
+      <p className="mt-8 max-w-[60ch] text-[15px] leading-relaxed text-dim">
+        Computer Science graduate who builds full-stack web apps: React and Tailwind on the client, Node and
+        Express on the server, SQL databases underneath. I structure projects as client and server with MVC, from
+        a timetabling scheduler to a rental platform with payments and file uploads.
+      </p>
+
+      <p className="mt-5 font-mono text-[12.5px] leading-relaxed text-faint">
+        <span className="text-dim">education</span> · BS Computer Science, Centro Escolar University – Makati, 2021–2025
+        <br />
+        <span className="text-dim">honors</span> · Dean's Lister, 2022–2025
+      </p>
+
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a
+          href="#work"
+          className="inline-flex items-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-[#141008] transition-transform hover:-translate-y-0.5"
+        >
+          View work <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href={RESUME_URL}
+          download="Rouen-Padilla-CV.pdf"
+          className="inline-flex items-center rounded-lg border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-faint"
+        >
+          Download CV
+        </a>
+        <a
+          href="https://github.com/rorupabi"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center rounded-lg border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-faint"
+        >
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <figure className="order-first mx-auto w-40 md:order-none md:w-full">
+      <img
+        src={profile}
+        alt="Rouen Padilla"
+        className="aspect-[4/5] w-full rounded-lg border border-line object-cover"
+      />
+      <figcaption className="mt-2 font-mono text-[11px] text-faint">Taguig, Metro Manila</figcaption>
+    </figure>
+  </section>
+);
+
+export default BodySection;

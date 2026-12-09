@@ -1,177 +1,80 @@
-import { PROJECTS } from "../constants/works.jsx"
-import { motion } from 'framer-motion'
+import { PROJECTS } from '../constants/works';
+import { Pager, usePaged } from './pager';
+
+// Only real projects (job entries live in the log section).
+const items = PROJECTS.filter((p) => p.title);
+
+const firstSentence = (t) => t.match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? t;
 
 const Projects = () => {
-  const handleProjectClick = (url) => {
-    if (url) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-  };
-
-  // Animation variants for container
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1
-      }
-    }
-  };
-
-  // Animation variants for project cards
-  const cardVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 50,
-      scale: 0.95
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  // Animation variants for tech tags
-  const tagVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.3,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  // Animation variants for image hover
-  const imageVariants = {
-    rest: { scale: 1 },
-    hover: { 
-      scale: 1.05,
-      transition: {
-        duration: 0.4,
-        ease: "easeOut"
-      }
-    }
-  };
+  const paged = usePaged(items);
 
   return (
-    <section className="py-16 p-8" id="projects">
-      <div className="container mx-auto px-4">
-        <motion.h2 
-          className="mb-12 text-center text-4xl text-stone-300"
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
-          <h2 className="mb-16 text-center text-4xl md:text-5xl font-bold">
-            <span className="bg-gradient-to-r from-cyan-500 to-red-600 bg-clip-text text-transparent">
-              Projects
-            </span>
-          </h2>
-        </motion.h2>
-        
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          {PROJECTS.map((project, index) => (
-            <motion.div 
-              key={index}
-              variants={cardVariants}
-              whileHover={{ 
-                y: -8,
-                boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
-                transition: { duration: 0.3, ease: "easeOut" }
-              }}
-              whileTap={{ scale: 0.98 }}
-              className={`bg-gray-800 rounded-lg overflow-hidden shadow-lg ${
-                project.url ? 'cursor-pointer' : ''
-              }`}
-              onClick={() => handleProjectClick(project.url)}
-            >
-              <motion.div 
-                className="relative h-64 overflow-hidden"
-                variants={imageVariants}
-                initial="rest"
-                whileHover="hover"
-              >
-                <motion.img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5 }}
-                />
-              </motion.div>
-              
-              <div className="p-6">
-                <motion.h3 
-                  className="text-2xl font-semibold text-white mb-3"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                >
-                  {project.title}
-                </motion.h3>
-                
-                <motion.p 
-                  className="text-stone-400 mb-6 text-start line-clamp-3 hover:line-clamp-none transition-all duration-300"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                >
-                  {project.description}
-                </motion.p>
-                
-                <motion.div 
-                  className="flex flex-wrap gap-2 mt-4"
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                >
-                  {project.technologies.map((tech, techIndex) => (
-                    <motion.span
-                      key={techIndex}
-                      variants={tagVariants}
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.5 + (techIndex * 0.1) }}
-                      whileHover={{ 
-                        scale: 1.05,
-                        backgroundColor: "#475569",
-                        transition: { duration: 0.2 }
-                      }}
-                      className="rounded-full px-3 py-1 text-sm bg-slate-700 text-stone-300 inline-flex items-center"
-                    >
-                      {tech}
-                    </motion.span>
+    <section id="work" className="border-t border-line px-5 py-12 sm:px-8">
+      <h2 className="mb-6 font-mono text-xs tracking-widest text-dim">
+        <span className="text-accent">//</span> work — selected projects
+      </h2>
+      <div>
+        {paged.slice.map((p) => (
+          <details key={p.title} className="group border-b border-line last:border-b-0">
+            <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-baseline gap-x-5 gap-y-1 py-4 [&::-webkit-details-marker]:hidden">
+              <span className="text-[15px] font-medium text-fg transition-colors group-hover:text-accent group-open:text-accent">
+                {p.title}
+              </span>
+              <span className="font-mono text-xs text-faint">
+                <span className="hidden sm:inline">{(p.highlights ?? p.technologies.slice(0, 3)).join(' · ')}</span>
+                <span className="ml-3 inline-block transition-transform group-open:rotate-90" aria-hidden="true">›</span>
+              </span>
+              <span className="col-span-2 mt-1 max-w-[70ch] text-sm text-dim group-open:hidden">
+                {firstSentence(p.description)}
+              </span>
+            </summary>
+            <div className="grid gap-6 pb-6 pt-1 md:grid-cols-[minmax(0,1fr)_280px]">
+              <div>
+                <p className="max-w-[62ch] text-[14.5px] leading-relaxed text-dim">{p.description}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {p.technologies.map((t) => (
+                    <li key={t} className="rounded border border-line px-2 py-0.5 font-mono text-[11.5px] text-dim">
+                      {t}
+                    </li>
                   ))}
-                </motion.div>
+                </ul>
+                {p.url && (
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-2 font-mono text-[13px] text-accent underline-offset-4 hover:underline"
+                  >
+                    Visit live site <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
+              {p.image &&
+                (p.url ? (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.title}`} className="block">
+                    <img
+                      src={p.image}
+                      alt={`${p.title} screenshot`}
+                      loading="lazy"
+                      className="w-full rounded-lg border border-line object-cover transition-colors hover:border-accent"
+                    />
+                  </a>
+                ) : (
+                  <img
+                    src={p.image}
+                    alt={`${p.title} screenshot`}
+                    loading="lazy"
+                    className="w-full rounded-lg border border-line object-cover"
+                  />
+                ))}
+            </div>
+          </details>
+        ))}
       </div>
+      <Pager p={paged} label="Work" />
     </section>
-  )
-}
+  );
+};
 
-export default Projects
+export default Projects;

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 | Rouen Padilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#09090a;--panel:#111113;--line:#252528;--fg:#e9e9ec;--dim:#8a8a93;--faint:#5f5f67;--accent:#e6b04b;color-scheme:dark}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:grid;place-items:center;padding:64px 20px;background:var(--ink);color:var(--fg);font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  main{width:100%;max-width:576px}
+  .eyebrow{font:400 12px 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+  h1{font-size:clamp(44px,9vw,72px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
+  h1 span{color:var(--accent)}
+  pre{margin-top:32px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font:400 13px/1.8 'Geist Mono',monospace;color:var(--dim);overflow-x:auto}
+  pre b{font-weight:400;color:var(--accent);word-break:break-all}
+  pre i{font-style:normal;color:#f87171}
+  p{margin-top:24px;color:var(--dim);line-height:1.65}
+  .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  a{font:500 14px 'Geist',sans-serif;padding:10px 20px;border-radius:8px;border:1px solid var(--line);color:var(--fg);text-decoration:none}
+  a.pri{background:var(--accent);border-color:var(--accent);color:#141008}
+  a:hover{border-color:#5f5f67}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow" style="margin-top:0">error 404</p>
+  <h1>Page not found<span>.</span></h1>
+  <pre><span style="color:var(--faint)">$</span> GET <b id="p">/</b>
+<i>Error:</i> route does not exist
+<span style="color:var(--faint)">status: 404</span></pre>
+  <p>The page you tried to open is not here. It may have been moved, or the address was typed wrong.</p>
+  <div class="row"><a class="pri" href="/">← Back to home</a><a href="/#work">View work</a></div>
+</main>
+<script>document.getElementById('p').textContent = location.pathname;</script>
+</body>
+</html>

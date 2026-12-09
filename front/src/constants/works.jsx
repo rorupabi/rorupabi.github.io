@@ -25,8 +25,8 @@ export const EXPERIENCES = [
     role: "Content Management System Developer",
     url: "https://topsincph.org/",
     company: "Tahanan Outreach Projects and Services (TOPS)",
-    description: `Leading the development and management of topsincph.org, a WordPress-Elementor powered platform built to serve the organization's mission. Overseeing the full technical lifecycle from custom theme and plugin development to server infrastructure and domain management. Core responsibilities include architecting and maintaining the WordPress CMS using HTML, CSS, PHP, JavaScript, and MySQL, managing DNS configuration and domain services via GoDaddy, deploying and optimizing hosting infrastructure on Hostinger, and ensuring site performance, security, and scalability.`,
-    technologies: ["WordPress", "PHP", "MySQL", "HTML5", "CSS3", "JavaScript", "DNS Management", "Web Hosting", "Elementor", "GoDaddy", "Hostinger", "Performance Optimization", "Rank Math SEO", "On-SEO"],
+    description: `Leading the development and management of topsincph.org, a WordPress-Elementor platform built to serve the organization's mission. Building pages and custom sections with embedded HTML and CSS, managing DNS and domain services via GoDaddy, deploying and optimizing hosting on Hostinger, and keeping the site fast, secure and SEO-ready.`,
+    technologies: ["WordPress", "HTML5", "CSS3", "JavaScript", "DNS Management", "Web Hosting", "Elementor", "GoDaddy", "Hostinger", "Performance Optimization", "Rank Math SEO", "On-SEO"],
   },
   {
     year: "2025",
@@ -77,24 +77,43 @@ export const PROJECTS = [
     role: "Content Management System Developer",
     url: "https://topsincph.org/",
     company: "Tahanan Outreach Projects and Services (TOPS)",
-    description: `Leading the development and management of topsincph.org, a WordPress-Elementor powered platform built to serve the organization's mission. Overseeing the full technical lifecycle from custom theme and plugin development to server infrastructure and domain management. Core responsibilities include architecting and maintaining the WordPress CMS using HTML, CSS, PHP, JavaScript, and MySQL, managing DNS configuration and domain services via GoDaddy, deploying and optimizing hosting infrastructure on Hostinger, and ensuring site performance, security, and scalability.`,
-    technologies: ["WordPress", "PHP", "MySQL", "HTML5", "CSS3", "JavaScript", "DNS Management", "Web Hosting", "Elementor", "GoDaddy", "Hostinger", "Performance Optimization", "Rank Math SEO", "On-SEO"],
+    description: `Leading the development and management of topsincph.org, a WordPress-Elementor platform built to serve the organization's mission. Building pages and custom sections with embedded HTML and CSS, managing DNS and domain services via GoDaddy, deploying and optimizing hosting on Hostinger, and keeping the site fast, secure and SEO-ready.`,
+    technologies: ["WordPress", "HTML5", "CSS3", "JavaScript", "DNS Management", "Web Hosting", "Elementor", "GoDaddy", "Hostinger", "Performance Optimization", "Rank Math SEO", "On-SEO"],
   },
   {
     title: "Lap Trip - MotoCar Rental Website",
     image: project8,
     description:
       "Lap Trip is an online rental platform for cars, scooters and big bikes in Taguig, Metro Manila. Customers browse available vehicles, reserve one for specific dates and times, pay a reservation fee, and upload their requirements from their phone. They don’t need to visit the shop or message back and forth to set up a rental.",
-    technologies: ["Next.js 16 and React 19, PostgreSQL with Drizzle ORM, and Supabase (Auth, database, and file storage), hosted on Vercel, Claude Code, bcryptjs"],
+    technologies: ["Next.js 16", "React 19", "PostgreSQL", "Drizzle ORM", "Supabase", "Vercel", "Claude Code", "bcryptjs"],
     url: "https://lap-trip.vercel.app/"
+  },
+  {
+    title: "TOPS Website (topsincph.org)",
+    role: "Content Management System Developer",
+    image: project7,
+    description:
+      "Website for Tahanan Outreach Projects and Services, built on WordPress and Elementor with custom sections written as embedded HTML and CSS. I also handle the domain and DNS through GoDaddy and the hosting on Hostinger.",
+    technologies: ["HTML5", "CSS3", "JavaScript", "WordPress", "Elementor", "Hostinger", "GoDaddy"],
+    url: "https://topsincph.org/"
+  },
+  {
+    title: "Rockbird Media Website",
+    role: "Lead Web Content Management System Developer",
+    image: project6,
+    description:
+      "Website for Rockbird Media, a B2B events company. I first built it on Wix Studio with Velo for custom logic, then migrated it to WordPress and Elementor.",
+    technologies: ["Wix Studio", "Wix Velo", "WordPress", "Elementor", "HTML5", "CSS3", "JavaScript"],
+    url: "https://www.rockbirdmedia.com/"
   },
   {
     title: "University Timetabling Website (CEU Makati)",
     role: "Full Stack Developer",
     image: project1,
     description:
-      "An automated timetabling system for Centro Escolar University Makati using backtracking algorithms to efficiently allocate classrooms, faculty, and schedules. Reduces scheduling conflicts and administrative workload with an intuitive interface for easy timetable management.",
-    technologies: ["HTML", "CSS3", "React","JavaScript", "TailwindCSS", "Node.js", "MySQL", "Aiven", "Git", "Github Desktop"],
+      "An automated timetabling system for Centro Escolar University Makati using backtracking algorithms to efficiently allocate classrooms, faculty, and schedules. Reduces scheduling conflicts and administrative workload with an intuitive interface for easy timetable management. Built with an MVC architecture: React views on the client, Express controllers and MySQL models on the server.",
+    highlights: ["React", "Node", "Express", "MySQL"],
+    technologies: ["MVC", "Express", "HTML", "CSS3", "React","JavaScript", "TailwindCSS", "Node.js", "MySQL", "Aiven", "Git", "Github Desktop"],
     url: "https://ease-scheduler.vercel.app/"
   },
   {
@@ -102,8 +121,9 @@ export const PROJECTS = [
     role: "Front-End / Full Stack Developer",
     image: project2,
     description:
-      "A comprehensive Daily Time Record (DTR) application for CBZN Perspective featuring automated logging, manager approval workflows, and detailed analytics. Supports both in-office and remote work with visual dashboards for productivity insights.",
-    technologies: ["HTML", "CSS3", "ReactJS","JavaScript", "TailwindCSS", "MySQL", "Node.js","Digital Ocean", "Git", "Github Desktop"],
+      "A comprehensive Daily Time Record (DTR) application for CBZN Perspective featuring automated logging, manager approval workflows, and detailed analytics. Supports both in-office and remote work with visual dashboards for productivity insights. Built with an MVC architecture: React views on the client, Express controllers and MySQL models on the server.",
+    highlights: ["React", "Node", "Express", "MySQL"],
+    technologies: ["MVC", "Express", "HTML", "CSS3", "ReactJS","JavaScript", "TailwindCSS", "MySQL", "Node.js","Digital Ocean", "Git", "Github Desktop"],
   },
   {
     title: "Running for Change",

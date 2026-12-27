@@ -1,10 +1,10 @@
 import project1 from "../assets/project1.png";
 import project2 from "../assets/project2.png";
-import project3 from "../assets/project3.png";
-import project4 from "../assets/project4.png";
-import project5 from "../assets/project5.png";
-import project6 from "../assets/project6.png";
-import project7 from "../assets/project7.png";
+import project3 from "../assets/project3.jpg";
+import project4 from "../assets/project4.jpg";
+import project5 from "../assets/project5.jpg";
+import project6 from "../assets/project6.jpg";
+import project7 from "../assets/project7.jpg";
 import project8 from "../assets/project8.png";
 
 export const HERO_CONTENT = `I am a fresh graduate of Computer Science passionate about Programming. With a strong foundation in Web Development & Technology, I excel in creating and enhancing websites. My team management, problem-solving, and communication skills enable me to thrive in collaborative environments and tackle challenges effectively. Committed to continuous learning, I am very eager to expand my experience and share my knowledge to the industry.`;
@@ -81,12 +81,13 @@ export const PROJECTS = [
     technologies: ["WordPress", "HTML5", "CSS3", "JavaScript", "DNS Management", "Web Hosting", "Elementor", "GoDaddy", "Hostinger", "Performance Optimization", "Rank Math SEO", "On-SEO"],
   },
   {
-    title: "Lap Trip - MotoCar Rental Website",
-    image: project8,
+    title: "Rockbird Media Website",
+    role: "Lead Web Content Management System Developer",
+    image: project6,
     description:
-      "Lap Trip is an online rental platform for cars, scooters and big bikes in Taguig, Metro Manila. Customers browse available vehicles, reserve one for specific dates and times, pay a reservation fee, and upload their requirements from their phone. They don’t need to visit the shop or message back and forth to set up a rental.",
-    technologies: ["Next.js 16", "React 19", "PostgreSQL", "Drizzle ORM", "Supabase", "Vercel", "Claude Code", "bcryptjs"],
-    url: "https://lap-trip.vercel.app/"
+      "Website for Rockbird Media, a B2B events company. I first built it on Wix Studio with Velo for custom logic, then migrated it to WordPress and Elementor.",
+    technologies: ["Wix Studio", "Wix Velo", "WordPress", "Elementor", "HTML5", "CSS3", "JavaScript"],
+    url: "https://www.rockbirdmedia.com/"
   },
   {
     title: "TOPS Website (topsincph.org)",
@@ -98,13 +99,12 @@ export const PROJECTS = [
     url: "https://topsincph.org/"
   },
   {
-    title: "Rockbird Media Website",
-    role: "Lead Web Content Management System Developer",
-    image: project6,
+    title: "Lap Trip - MotoCar Rental Website",
+    image: project8,
     description:
-      "Website for Rockbird Media, a B2B events company. I first built it on Wix Studio with Velo for custom logic, then migrated it to WordPress and Elementor.",
-    technologies: ["Wix Studio", "Wix Velo", "WordPress", "Elementor", "HTML5", "CSS3", "JavaScript"],
-    url: "https://www.rockbirdmedia.com/"
+      "Lap Trip is an online rental platform for cars, scooters and big bikes in Taguig, Metro Manila. Customers browse available vehicles, reserve one for specific dates and times, pay a reservation fee, and upload their requirements from their phone. They don’t need to visit the shop or message back and forth to set up a rental.",
+    technologies: ["Next.js 16", "React 19", "PostgreSQL", "Drizzle ORM", "Supabase", "Vercel", "Claude Code", "bcryptjs"],
+    url: "https://lap-trip.vercel.app/"
   },
   {
     title: "University Timetabling Website (CEU Makati)",

@@ -2,74 +2,50 @@ import profile from '../assets/profilepic.jpg';
 
 const RESUME_URL = '/Rouen-Padilla-CV.pdf';
 
-const str = (v) => <span className="text-accent">"{v}"</span>;
-const list = (items) => (
-  <>
-    [
-    {items.map((v, i) => (
-      <span key={v}>
-        {str(v)}
-        {i < items.length - 1 ? ', ' : ''}
-      </span>
-    ))}
-    ]
-  </>
-);
-
-const LINES = [
-  <><span className="text-dim">const</span> <span className="text-white">developer</span> = {'{'}</>,
-  <>  name: {str('Rouen Padilla')},</>,
-  <>  role: {str('Full-Stack Developer')},</>,
-  <>  client: {list(['React', 'Next.js', 'Tailwind'])},</>,
-  <>  server: {list(['Node.js', 'Express', 'REST APIs'])},</>,
-  <>  database: {list(['MySQL', 'PostgreSQL', 'MongoDB'])},</>,
-  <>  location: {str('Taguig, PH')},</>,
-  <>{'};'}</>,
+const SKILLS = [
+  { title: 'What visitors see', text: 'Pages that look good and work on any device', tools: 'React, Next.js, Tailwind' },
+  { title: 'What runs behind it', text: 'Logins, bookings, payments and forms', tools: 'Node.js, Express, REST APIs' },
+  { title: 'Where information lives', text: 'Records stored safely and easy to find', tools: 'MySQL, PostgreSQL, MongoDB' },
 ];
-
 const BodySection = () => (
   <section id="about" className="grid gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_260px] md:py-16">
     <div className="min-w-0">
-      <p className="mb-6 font-mono text-xs uppercase tracking-widest text-faint">about.jsx</p>
-      <div
-        className="grid grid-cols-[auto_1fr] gap-x-3 overflow-x-auto font-mono text-[11px] leading-7 min-[400px]:text-[12.5px] sm:gap-x-5 sm:text-[14px] sm:leading-8 md:text-[12px] lg:text-[15px]"
-        aria-label="Introduction written as code"
-      >
-        <div className="select-none text-right text-faint" aria-hidden="true">
-          {LINES.map((_, i) => (
-            <div key={i}>{i + 1}</div>
-          ))}
-        </div>
-        <div className="whitespace-pre text-[#c9c9cf]">
-          {LINES.map((l, i) => (
-            <div key={i}>{l}</div>
-          ))}
-        </div>
-      </div>
-
-      <p className="mt-8 max-w-[60ch] text-[15px] leading-relaxed text-dim">
-        Computer Science graduate who builds full-stack web apps: React and Tailwind on the client, Node and
-        Express on the server, SQL databases underneath. I structure projects as client and server with MVC, from
-        a timetabling scheduler to a rental platform with payments and file uploads.
+      <p className="font-mono text-sm text-accent">Full-Stack Developer</p>
+      <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Rouen Padilla</h1>
+      <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-fg sm:text-xl">
+        I build complete websites and web apps, from the pages people see to the systems that run behind them.
+      </p>
+      <p className="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-dim">
+        My projects include a class scheduling system for a university and a vehicle rental site where customers
+        can reserve, pay a reservation fee and send their requirements from their phone.
       </p>
 
-      <p className="mt-5 font-mono text-[12.5px] leading-relaxed text-faint">
-        <span className="text-dim">education</span> · BS Computer Science, Centro Escolar University – Makati, 2021–2025
+      <ul className="mt-8 grid gap-3 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+        {SKILLS.map((s) => (
+          <li key={s.title} className="rounded-lg border border-line bg-panel p-4">
+            <h2 className="text-[15px] font-medium">{s.title}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-dim">{s.text}</p>
+            <p className="mt-3 font-mono text-[11.5px] leading-relaxed text-dim">{s.tools}</p>
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-6 text-sm leading-relaxed text-dim">
+        BS Computer Science, Centro Escolar University Makati (2021 to 2025)
         <br />
-        <span className="text-dim">honors</span> · Dean's Lister, 2022–2025
+        Dean's Lister, 2022 to 2025
       </p>
-
       <div className="mt-8 flex flex-wrap gap-3">
         <a
           href="#work"
-          className="inline-flex items-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-[#141008] transition-transform hover:-translate-y-0.5"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-on-accent transition-transform hover:-translate-y-0.5"
         >
           View work <span aria-hidden="true">→</span>
         </a>
         <a
           href={RESUME_URL}
           download="Rouen-Padilla-CV.pdf"
-          className="inline-flex items-center rounded-lg border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-faint"
+          className="inline-flex min-h-11 items-center rounded-lg border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-faint"
         >
           Download CV
         </a>
@@ -77,7 +53,7 @@ const BodySection = () => (
           href="https://github.com/rorupabi"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center rounded-lg border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-faint"
+          className="inline-flex min-h-11 items-center rounded-lg border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-faint"
         >
           GitHub
         </a>

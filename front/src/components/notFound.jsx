@@ -14,7 +14,7 @@ const NotFound = () => {
             <span className="text-faint">$</span> GET <span className="break-all text-accent">{path}</span>
           </div>
           <div>
-            <span className="text-red-400">Error:</span> route does not exist
+            <span className="text-danger">Error:</span> route does not exist
           </div>
           <div className="text-faint">status: 404</div>
         </div>
@@ -26,7 +26,7 @@ const NotFound = () => {
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="/"
-            className="inline-flex items-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-[#141008] transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-on-accent transition-transform hover:-translate-y-0.5"
           >
             <span aria-hidden="true">←</span> Back to home
           </a>

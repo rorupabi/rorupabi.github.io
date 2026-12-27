@@ -14,9 +14,7 @@ const MVC = [
 
 const Skills = () => (
   <section id="stack" className="border-t border-line px-5 py-12 sm:px-8">
-    <h2 className="mb-6 font-mono text-xs tracking-widest text-dim">
-      <span className="text-accent">//</span> stack — what I build with
-    </h2>
+    <h2 className="mb-6 text-2xl font-semibold tracking-tight">Skills</h2>
 
     <div className="mb-10 grid items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr]" aria-label="Client, server and database architecture">
       {MVC.flatMap((m, i) => [

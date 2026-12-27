@@ -1,19 +1,32 @@
-import { useEffect, useState } from 'react';
-import { RiGithubFill, RiLinkedinBoxFill } from 'react-icons/ri';
+import { useEffect, useRef, useState } from 'react';
+import { RiCloseLine, RiGithubFill, RiLinkedinBoxFill, RiMenuLine } from 'react-icons/ri';
+import ThemeToggle from './themeToggle';
 
 const TABS = [
-  { id: 'about', label: 'about.jsx' },
-  { id: 'work', label: 'work.jsx' },
-  { id: 'stack', label: 'stack.jsx' },
-  { id: 'log', label: 'log.md' },
-  { id: 'contact', label: 'contact.js' },
+  { id: 'about', label: 'About' },
+  { id: 'work', label: 'Work' },
+  { id: 'stack', label: 'Skills' },
+  { id: 'log', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
 ];
+
+const SOCIALS = [
+  { label: 'GitHub', href: 'https://github.com/rorupabi', Icon: RiGithubFill },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rouen-padilla/', Icon: RiLinkedinBoxFill },
+];
+
+// Matches Tailwind's `lg`: tabs from here up, hamburger menu below.
+const DESKTOP_QUERY = '(min-width: 64rem)';
 
 const Navbar = () => {
   const [active, setActive] = useState('about');
+  const [open, setOpen] = useState(false);
+  const headerRef = useRef(null);
+  const toggleRef = useRef(null);
 
   useEffect(() => {
-    const els = TABS.map((t) => document.getElementById(t.id)).filter(Boolean);    const io = new IntersectionObserver(
+    const els = TABS.map((t) => document.getElementById(t.id)).filter(Boolean);
+    const io = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting);
         if (visible.length) setActive(visible[0].target.id);
@@ -24,33 +37,107 @@ const Navbar = () => {
     return () => io.disconnect();
   }, []);
 
-  // On small screens the tab bar scrolls sideways: keep the active tab in view.
+  // While open: close on Escape, on a press outside, or when the desktop tabs appear.
   useEffect(() => {
-    const nav = document.querySelector('nav[aria-label="Sections"]');
-    const tab = nav?.querySelector('[aria-current="true"]');
-    if (!nav || !tab) return;
-    nav.scrollTo({ left: tab.offsetLeft - nav.clientWidth / 2 + tab.clientWidth / 2, behavior: 'smooth' });
-  }, [active]);
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    const onPress = (e) => {
+      if (!headerRef.current?.contains(e.target)) setOpen(false);
+    };
+    const desktop = window.matchMedia(DESKTOP_QUERY);
+    const onDesktop = (e) => e.matches && setOpen(false);
+
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPress);
+    desktop.addEventListener('change', onDesktop);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPress);
+      desktop.removeEventListener('change', onDesktop);
+    };
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-stretch border-x border-line">
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-stretch">
         <a
           href="#about"
-          className="hidden shrink-0 items-center gap-2 border-r border-line px-5 font-mono text-sm text-fg sm:flex"
+          onClick={() => setOpen(false)}
+          className="flex shrink-0 items-center gap-2 px-5 font-mono text-sm text-fg sm:px-8"
           aria-label="Back to top"
         >
           <span className="text-accent">~/</span>rorupabi
         </a>
-        <nav aria-label="Sections" className="flex min-w-0 flex-1 overflow-x-auto font-mono text-[13px]">
+
+        {/* Desktop: editor tabs */}
+        <nav aria-label="Sections" className="hidden min-w-0 flex-1 text-sm lg:flex">
           {TABS.map((t) => (
             <a
               key={t.id}
               href={`#${t.id}`}
               aria-current={active === t.id ? 'true' : undefined}
-              className={`whitespace-nowrap border-r border-line px-3 py-3.5 transition-colors min-[400px]:px-4 sm:px-5 ${
+              className={`whitespace-nowrap border-b-2 px-4 pb-3 pt-3.5 transition-colors ${
                 active === t.id
-                  ? 'bg-ink text-fg shadow-[inset_0_-2px_0_var(--color-accent)]'
+                  ? 'border-accent text-fg'
+                  : 'border-transparent text-dim hover:text-fg'
+              }`}
+            >
+              {t.label}
+            </a>
+          ))}
+        </nav>
+        <div className="hidden shrink-0 items-center gap-1 px-3 text-dim lg:flex">
+          {SOCIALS.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="p-1.5 transition-colors hover:text-accent"
+            >
+              <Icon size={20} />
+            </a>
+          ))}
+        </div>
+
+        <ThemeToggle />
+
+        {/* Phone and tablet: hamburger button */}
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          className="grid h-14 w-14 shrink-0 cursor-pointer place-items-center text-fg transition-colors hover:text-accent focus-visible:-outline-offset-2 lg:hidden"
+        >
+          {open ? <RiCloseLine size={24} aria-hidden="true" /> : <RiMenuLine size={24} aria-hidden="true" />}
+        </button>
+      </div>
+
+      {/* Phone and tablet: dropdown menu */}
+      <div
+        id="mobile-menu"
+        className={`absolute inset-x-0 top-full max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-y border-line bg-ink shadow-2xl shadow-black/25 transition-[opacity,translate,visibility] duration-200 lg:hidden ${
+          open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
+        }`}
+      >
+        <nav aria-label="Mobile sections" className="text-base">
+          {TABS.map((t) => (
+            <a
+              key={t.id}
+              href={`#${t.id}`}
+              onClick={() => setOpen(false)}
+              aria-current={active === t.id ? 'true' : undefined}
+              className={`flex min-h-13 items-center border-b border-line px-5 transition-colors focus-visible:-outline-offset-2 sm:px-8 ${
+                active === t.id
+                  ? 'bg-panel text-fg shadow-[inset_2px_0_0_var(--color-accent)]'
                   : 'text-dim hover:text-fg'
               }`}
             >
@@ -58,25 +145,19 @@ const Navbar = () => {
             </a>
           ))}
         </nav>
-        <div className="flex shrink-0 items-center gap-1 px-3 text-dim">
-          <a
-            href="https://github.com/rorupabi"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="p-1.5 transition-colors hover:text-accent"
-          >
-            <RiGithubFill size={20} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/rouen-padilla/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="p-1.5 transition-colors hover:text-accent"
-          >
-            <RiLinkedinBoxFill size={20} />
-          </a>
+        <div className="flex flex-wrap gap-x-6 px-5 py-2 text-sm text-dim sm:px-8">
+          {SOCIALS.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center gap-2 transition-colors hover:text-accent"
+            >
+              <Icon size={20} aria-hidden="true" /> {label}
+            </a>
+          ))}
         </div>
       </div>
     </header>

@@ -5,7 +5,7 @@ const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000';
 const EMPTY = { name: '', email: '', subject: '', message: '', website: '' };
 
 const field =
-  'w-full rounded-lg border border-line bg-panel px-3.5 py-2.5 text-sm text-fg placeholder:text-faint transition-colors focus:border-accent focus:outline-none';
+  'w-full rounded-lg border border-line bg-panel px-3.5 py-2.5 text-base text-fg lg:text-sm placeholder:text-faint transition-colors focus:border-accent focus:outline-none';
 
 const Contact = () => {
   const [form, setForm] = useState(EMPTY);
@@ -42,16 +42,14 @@ const Contact = () => {
     <footer id="contact" className="border-t border-line">
       <div className="grid gap-10 px-5 py-12 sm:px-8 md:grid-cols-2">
         <div>
-          <h2 className="mb-6 font-mono text-xs tracking-widest text-dim">
-            <span className="text-accent">//</span> contact.js
-          </h2>
+          <h2 className="mb-6 text-2xl font-semibold tracking-tight">Contact</h2>
           <a
             href={`mailto:${CONTACT.email}`}
-            className="inline-block break-all border-b border-accent pb-1 text-xl font-medium tracking-tight transition-colors hover:text-accent sm:text-3xl"
+            className="inline-block break-all border-b border-accent pb-1 text-xl font-medium tracking-tight transition-colors hover:text-accent sm:text-3xl md:text-2xl lg:text-3xl"
           >
             {CONTACT.email}
           </a>
-          <dl className="mt-8 grid gap-4 font-mono text-[13px]">
+          <dl className="mt-8 grid gap-4 font-mono text-[13px] max-lg:[&_a]:inline-flex max-lg:[&_a]:min-h-11 max-lg:[&_a]:min-w-11 max-lg:[&_a]:items-center">
             <div>
               <dt className="text-faint">location</dt>
               <dd className="text-dim">{CONTACT.address}</dd>
@@ -75,7 +73,7 @@ const Contact = () => {
         </div>
 
         <form onSubmit={submit} className="grid gap-3" noValidate={false}>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
             <div>
               <label htmlFor="cf-name" className="mb-1 block font-mono text-xs text-faint">name</label>
               <input id="cf-name" name="name" required maxLength={100} value={form.name} onChange={update} className={field} placeholder="Your name" autoComplete="name" />
@@ -101,11 +99,11 @@ const Contact = () => {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-[#141008] transition-transform enabled:hover:-translate-y-0.5 disabled:opacity-60"
+              className="min-h-11 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-on-accent transition-transform enabled:hover:-translate-y-0.5 disabled:opacity-60"
             >
               {status === 'sending' ? 'Sending…' : 'Send message'}
             </button>
-            <p role="status" aria-live="polite" className={`text-sm ${status === 'error' ? 'text-red-400' : 'text-accent'}`}>
+            <p role="status" aria-live="polite" className={`text-sm ${status === 'error' ? 'text-danger' : 'text-accent'}`}>
               {status === 'sent' && 'Message sent. I will reply to your email.'}
               {status === 'error' && error}
             </p>
@@ -113,7 +111,7 @@ const Contact = () => {
         </form>
       </div>
 
-      <div className="flex flex-wrap justify-between gap-2 bg-accent px-5 py-2 font-mono text-[11.5px] font-medium text-[#141008] sm:px-8">
+      <div className="flex flex-wrap justify-between footer-bar gap-2 px-5 py-2 font-mono text-[11.5px] font-medium sm:px-8">
         <span>main ✓ · React · Node · SQL</span>
         <span>© {new Date().getFullYear()} Rouen Padilla</span>
       </div>

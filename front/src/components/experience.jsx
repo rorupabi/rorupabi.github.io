@@ -10,9 +10,7 @@ const Experience = () => {
   const paged = usePaged(EXPERIENCES);
   return (
   <section id="log" className="border-t border-line px-5 py-12 sm:px-8">
-    <h2 className="mb-6 font-mono text-xs tracking-widest text-dim">
-      <span className="text-accent">//</span> log — where I have shipped
-    </h2>
+    <h2 className="mb-6 text-2xl font-semibold tracking-tight">Experience</h2>
     <ol>
       {paged.slice.map((e) => (
         <li key={`${e.year}-${e.role}`} className="border-b border-line last:border-b-0">
@@ -48,7 +46,7 @@ const Experience = () => {
                     href={e.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-2 font-mono text-[13px] text-accent underline-offset-4 hover:underline"
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 font-mono text-[13px] text-accent underline-offset-4 hover:underline"
                   >
                     Visit {e.company} <span aria-hidden="true">↗</span>
                   </a>
@@ -59,7 +57,7 @@ const Experience = () => {
         </li>
       ))}
     </ol>
-    <Pager p={paged} label="Log" />
+    <Pager p={paged} label="Experience" />
   </section>
   );
 };

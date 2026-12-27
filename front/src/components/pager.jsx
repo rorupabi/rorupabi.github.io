@@ -20,7 +20,7 @@ export const usePaged = (items) => {
 };
 
 const btn =
-  'rounded border border-line px-3 py-1.5 font-mono text-xs transition-colors enabled:hover:border-faint enabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-40';
+  'max-lg:min-h-11 max-lg:min-w-11 rounded border border-line px-3 py-1.5 font-mono text-xs transition-colors enabled:hover:border-faint enabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-40';
 
 export const Pager = ({ p, label }) => (
   <nav aria-label={`${label} pages`} className="mt-5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-dim">

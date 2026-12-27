@@ -1,8 +1,6 @@
 import project1 from "../assets/project1.png";
 import project2 from "../assets/project2.png";
 import project3 from "../assets/project3.jpg";
-import project4 from "../assets/project4.jpg";
-import project5 from "../assets/project5.jpg";
 import project6 from "../assets/project6.jpg";
 import project7 from "../assets/project7.jpg";
 import project8 from "../assets/project8.png";
@@ -132,22 +130,6 @@ export const PROJECTS = [
       "Running for Change is a community-driven initiative that aims to improve suburban living by reducing car dependency and encouraging active transportation through awareness, events, and sustainable programs.",
     technologies: ["HTML", "CSS3","JavaScript", "Vercel", "Git"],
     url: "https://running-for-change.vercel.app/"
-  },
-  {
-    title: "Burger Buddy",
-    image: project4,
-    description:
-      "A personal portfolio website showcasing projects and skills.",
-    technologies: ["HTML", "CSS3", "ReactJS", "TailwindCSS","JavaScript"],
-    url: "https://food-app-project-six.vercel.app/"
-  },
-  {
-    title: "24VR Page",
-    image: project5,
-    description:
-      "A personal portfolio website showcasing projects and skills. Subscription Based website, mainly focusing on frontend development.",
-    technologies: ["HTML", "CSS3", "ReactJS", "TailwindCSS","JavaScript"],
-    url: "https://24vrproj.vercel.app/"
   },
 ];
 

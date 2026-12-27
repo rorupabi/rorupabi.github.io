@@ -137,7 +137,7 @@ export const PROJECTS = [
     title: "Burger Buddy",
     image: project4,
     description:
-      "An interactive restaurant website with online ordering, real-time menu updates, and program integration, mainly focusing on frontend development.",
+      "A personal portfolio website showcasing projects and skills.",
     technologies: ["HTML", "CSS3", "ReactJS", "TailwindCSS","JavaScript"],
     url: "https://food-app-project-six.vercel.app/"
   },

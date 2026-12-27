@@ -14,9 +14,10 @@ function App() {
   if (!HOME_PATHS.includes(window.location.pathname)) return <NotFound />
 
   return (
-    <div className="min-h-screen bg-ink text-fg">
+    <div className="relative isolate min-h-screen bg-ink text-fg">
+      <div className="hero-glow" aria-hidden="true" />
       <Navbar />
-      <div className="mx-auto max-w-6xl border-x border-line">
+      <div className="mx-auto max-w-6xl">
         <main>
           <BodySection />
           <Projects />

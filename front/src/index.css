@@ -3,14 +3,65 @@
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, Consolas, monospace;
-  --color-ink: #09090a;
-  --color-side: #0c0c0d;
-  --color-panel: #111113;
-  --color-line: #252528;
+  --color-ink: #0a090e;
+  --color-side: #0e0c13;
+  --color-panel: #13111a;
+  --color-line: #2b2734;
   --color-fg: #e9e9ec;
-  --color-dim: #8a8a93;
-  --color-faint: #5f5f67;
-  --color-accent: #e6b04b;
+  --color-dim: #a5a3b0;
+  --color-faint: #8c8a97;
+  --color-accent: #bb8df7;
+  --color-on-accent: #14081f;
+  --color-danger: #ff6467;
+}
+
+:root {
+  --glow: rgb(124 58 190 / 0.55);
+}
+
+/* Dark is the default. index.html and themeToggle.jsx set data-theme. */
+:root[data-theme="light"] {
+  --color-ink: #faf9fc;
+  --color-side: #f3f1f7;
+  --color-panel: #ffffff;
+  --color-line: #dcd8e4;
+  --color-fg: #18181b;
+  --color-dim: #55555e;
+  --color-faint: #62606c;
+  --color-accent: #6d28a8;
+  --color-on-accent: #ffffff;
+  --color-danger: #b91c1c;
+  --glow: rgb(124 58 190 / 0.24);
+  color-scheme: light;
+}
+
+/* One soft glow behind the photo. It scrolls away with the intro. */
+.hero-glow {
+  --glow-at: 50% 13rem;
+  --glow-size: 24rem;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 56rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle var(--glow-size) at var(--glow-at),
+    var(--glow),
+    color-mix(in srgb, var(--glow) 40%, transparent) 45%,
+    transparent
+  );
+}
+
+@media (min-width: 48rem) {
+  .hero-glow {
+    --glow-at: min(82%, calc(50% + 26rem)) 17rem;
+    --glow-size: 38rem;
+  }
+}
+
+.footer-bar {
+  background: linear-gradient(90deg, #a3127f, #5b2390 55%, #3a1266);
+  color: #fff;
 }
 
 html {

@@ -59,7 +59,7 @@ const ProjectCard = ({ p }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Visit site: ${p.title}`}
-            className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+            className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-medium btn-motion hover:border-accent hover:text-accent"
           >
             Visit site <span aria-hidden="true">↗</span>
           </a>

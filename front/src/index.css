@@ -64,6 +64,27 @@
   color: #fff;
 }
 
+/* Shared button motion: lift on hover, press on click. */
+@layer components {
+  .btn-motion {
+    transition: 250ms ease-out;
+    transition-property: translate, scale, color, background-color, border-color, box-shadow, opacity, visibility;
+  }
+
+  @media (hover: hover) {
+    .btn-motion:hover {
+      translate: 0 -2px;
+      box-shadow: 0 8px 20px -10px var(--color-accent);
+    }
+  }
+
+  .btn-motion:active {
+    translate: 0 0;
+    scale: 0.97;
+    transition-duration: 100ms;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4rem;

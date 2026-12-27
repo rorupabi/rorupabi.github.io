@@ -38,14 +38,14 @@ const BodySection = () => (
       <div className="mt-8 flex flex-wrap gap-3">
         <a
           href="#work"
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-on-accent transition-transform hover:-translate-y-0.5"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-on-accent btn-motion"
         >
           View work <span aria-hidden="true">→</span>
         </a>
         <a
           href={RESUME_URL}
           download="Rouen-Padilla-CV.pdf"
-          className="inline-flex min-h-11 items-center rounded-lg border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-faint"
+          className="inline-flex min-h-11 items-center rounded-lg border border-line px-5 py-2.5 text-sm font-medium btn-motion hover:border-accent"
         >
           Download CV
         </a>
@@ -53,7 +53,7 @@ const BodySection = () => (
           href="https://github.com/rorupabi"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center rounded-lg border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-faint"
+          className="inline-flex min-h-11 items-center rounded-lg border border-line px-5 py-2.5 text-sm font-medium btn-motion hover:border-accent"
         >
           GitHub
         </a>

@@ -74,7 +74,7 @@ const Contact = () => {
           <div className="grid justify-items-start gap-3">
             <button
               type="submit"
-              className="min-h-11 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-on-accent transition-transform hover:-translate-y-0.5"
+              className="min-h-11 rounded-lg border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-on-accent btn-motion"
             >
               Send message
             </button>

@@ -21,6 +21,8 @@ const DESKTOP_QUERY = '(min-width: 64rem)';
 const Navbar = () => {
   const [active, setActive] = useState('about');
   const [open, setOpen] = useState(false);
+  const [line, setLine] = useState(null); // active tab's position: { left, width }
+  const tabsRef = useRef(null);
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
 
@@ -36,6 +38,18 @@ const Navbar = () => {
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
+
+  // Keep the underline on the active tab, also when fonts load or the tabs first appear.
+  useEffect(() => {
+    const tabs = [...tabsRef.current.querySelectorAll('a')];
+    const measure = () => {
+      const tab = tabs.find((el) => el.hash === `#${active}`);
+      setLine(tab?.offsetWidth ? { left: tab.offsetLeft, width: tab.offsetWidth } : null);
+    };
+    const ro = new ResizeObserver(measure);
+    tabs.forEach((el) => ro.observe(el));
+    return () => ro.disconnect();
+  }, [active]);
 
   // While open: close on Escape, on a press outside, or when the desktop tabs appear.
   useEffect(() => {
@@ -74,21 +88,26 @@ const Navbar = () => {
         </a>
 
         {/* Desktop: editor tabs */}
-        <nav aria-label="Sections" className="hidden min-w-0 flex-1 text-sm lg:flex">
+        <nav ref={tabsRef} aria-label="Sections" className="relative hidden min-w-0 flex-1 text-sm lg:flex">
           {TABS.map((t) => (
             <a
               key={t.id}
               href={`#${t.id}`}
               aria-current={active === t.id ? 'true' : undefined}
-              className={`whitespace-nowrap border-b-2 px-4 pb-3 pt-3.5 transition-colors ${
-                active === t.id
-                  ? 'border-accent text-fg'
-                  : 'border-transparent text-dim hover:text-fg'
+              className={`whitespace-nowrap px-4 py-3.5 transition-colors duration-300 ${
+                active === t.id ? 'text-fg' : 'text-dim hover:text-fg'
               }`}
             >
               {t.label}
             </a>
           ))}
+          {line && (
+            <span
+              aria-hidden="true"
+              style={{ width: line.width, translate: `${line.left}px` }}
+              className="absolute bottom-0 left-0 h-0.5 bg-accent transition-[translate,width] duration-300 ease-out"
+            />
+          )}
         </nav>
         <div className="hidden shrink-0 items-center gap-1 px-3 text-dim lg:flex">
           {SOCIALS.map(({ label, href, Icon }) => (

@@ -1,12 +1,13 @@
 import { PROJECTS } from '../constants/works';
 import { Pager, usePaged } from './pager';
+import Reveal from './reveal';
 
 // Only real projects (job entries live in the experience section).
 const items = PROJECTS.filter((p) => p.title);
 
 const firstSentence = (t) => t.match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? t;
 
-const ProjectCard = ({ p }) => {
+const ProjectCard = ({ p, delay }) => {
   const summary = firstSentence(p.description);
   const rest = p.description.slice(summary.length).trim();
 
@@ -20,7 +21,7 @@ const ProjectCard = ({ p }) => {
   );
 
   return (
-    <li className="flex flex-col overflow-hidden rounded-lg border border-line bg-panel">
+    <Reveal as="li" delay={delay} className="flex flex-col overflow-hidden rounded-lg border border-line bg-panel">
       {p.url ? (
         <a
           href={p.url}
@@ -65,7 +66,7 @@ const ProjectCard = ({ p }) => {
           </a>
         )}
       </div>
-    </li>
+    </Reveal>
   );
 };
 
@@ -74,10 +75,10 @@ const Projects = () => {
 
   return (
     <section id="work" className="border-t border-line px-5 py-12 sm:px-8">
-      <h2 className="mb-6 text-2xl font-semibold tracking-tight">Work</h2>
+      <Reveal as="h2" className="mb-6 text-2xl font-semibold tracking-tight">Work</Reveal>
       <ul className="grid gap-5 sm:grid-cols-2 lg:gap-6">
-        {paged.slice.map((p) => (
-          <ProjectCard key={p.title} p={p} />
+        {paged.slice.map((p, i) => (
+          <ProjectCard key={p.title} p={p} delay={(i % 2) * 100} />
         ))}
       </ul>
       <Pager p={paged} label="Work" />
